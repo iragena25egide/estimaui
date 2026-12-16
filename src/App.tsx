@@ -26,7 +26,8 @@ const Settings = lazy(() => import("@/pages/dashboard/Settings"));
 const InvitePage = lazy(() => import("@/pages/InvitePage"));
 
 const App: React.FC = () => {
-  const { initialLoading } = useAuth();
+  const { initialLoading, token } = useAuth();
+  const hasToken = token || localStorage.getItem("authToken");
 
   if (initialLoading) {
     return <Preloader />;
@@ -38,9 +39,9 @@ const App: React.FC = () => {
       <Toaster position="top-right" richColors /> 
 
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={hasToken ? <Navigate to="/dashboard" replace /> : <Navigate to="/auth" replace />} />
 
-        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/auth" element={hasToken ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
         <Route path="/invite" element={<InvitePage />} />
 
         <Route path="/dashboard" element={<DashboardLayout />}>
