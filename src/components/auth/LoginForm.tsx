@@ -154,48 +154,6 @@ useEffect(() => {
           </div>
         )}
 
-       
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handleGoogleLogin}
-          className="w-full flex items-center justify-center gap-2 cursor-pointer h-11 border border-slate-200 hover:border-slate-300 hover:bg-slate-100 text-slate-700 font-medium transition-all rounded-lg"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 48 48"
-            width="18px"
-            height="18px"
-          >
-            <path
-              fill="#EA4335"
-              d="M24 9.5c3.54 0 6.73 1.22 9.24 3.6l6.9-6.9C35.64 2.18 30.2 0 24 0 14.64 0 6.52 5.52 2.56 13.52l8.06 6.26C12.5 13.36 17.78 9.5 24 9.5z"
-            />
-            <path
-              fill="#34A853"
-              d="M46.5 24.5c0-1.7-.15-3.34-.42-4.92H24v9.32h12.68c-.55 2.96-2.24 5.46-4.76 7.14l7.32 5.7C43.96 37.5 46.5 31.5 46.5 24.5z"
-            />
-            <path
-              fill="#4A90E2"
-              d="M10.62 28.78a14.5 14.5 0 010-9.56l-8.06-6.26A24 24 0 000 24c0 3.88.93 7.55 2.56 10.96l8.06-6.18z"
-            />
-            <path
-              fill="#FBBC05"
-              d="M24 48c6.48 0 11.92-2.14 15.9-5.8l-7.32-5.7c-2.04 1.38-4.66 2.2-8.58 2.2-6.22 0-11.5-3.86-13.38-9.28l-8.06 6.18C6.52 42.48 14.64 48 24 48z"
-            />
-          </svg>
-          Continue with Google
-        </Button>
-
-        <div className="flex items-center gap-3">
-          <div className="h-px bg-slate-200 flex-1" />
-          <span className="text-xs text-slate-500">OR</span>
-          <div className="h-px bg-slate-200 flex-1" />
-        </div>
-
-        
-
-       
         {currentStep === "credentials" && (
           <form onSubmit={handleCredentialsSubmit} className="space-y-4">
             

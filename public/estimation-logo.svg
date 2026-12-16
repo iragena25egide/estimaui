@@ -1,16 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Estima logo">
-  <defs>
-    <linearGradient id="g1" x1="0%" x2="100%" y1="0%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#06B6D4"/>
-    </linearGradient>
-  </defs>
-  <rect width="120" height="120" rx="20" fill="url(#g1)"/>
-  <g transform="translate(18,22)" fill="#fff">
-    <rect x="0" y="12" width="14" height="40" rx="2"/>
-    <rect x="18" y="6" width="14" height="46" rx="2"/>
-    <rect x="36" y="0" width="14" height="52" rx="2"/>
-    <rect x="54" y="18" width="14" height="34" rx="2"/>
+  <rect width="120" height="120" rx="24" fill="#0f172a"/>
+  <g transform="translate(24,26)" fill="#ffffff">
+    <rect x="0" y="14" width="14" height="42" rx="3"/>
+    <rect x="19" y="8" width="14" height="48" rx="3"/>
+    <rect x="38" y="2" width="14" height="54" rx="3"/>
+    <rect x="57" y="18" width="14" height="38" rx="3"/>
   </g>
-  <text x="60" y="96" font-family="Inter, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle">Estima</text>
+  <text x="60" y="100" font-family="-apple-system, sans-serif" font-size="13" font-weight="600" fill="#94a3b8" text-anchor="middle" letter-spacing="1">ESTIMA</text>
 </svg>
