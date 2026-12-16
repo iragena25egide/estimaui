@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
+import { Building2 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -130,8 +131,8 @@ useEffect(() => {
 
         <div className="relative">
           <div className="absolute left-1/2 -top-16 transform -translate-x-1/2">
-            <div className="w-20 h-20 rounded-full bg-white p-4 shadow-md border border-slate-100">
-              <img src="/estimation-logo.svg" alt="Estima Logo" className="w-full h-full object-contain" />
+            <div className="w-16 h-16 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md border border-slate-100">
+              <Building2 className="w-8 h-8 text-white" />
             </div>
           </div>
         </div>

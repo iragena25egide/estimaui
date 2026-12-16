@@ -1,10 +1,8 @@
 import React, { Suspense, lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Toaster } from "sonner"; 
-import TopLoader from "@/loader";
 import PageNotFound from "@/notFound";
 import { useAuth } from "@/context/AuthContext";
-import Preloader from "@/components/ui/Preloader";
 
 const AuthPage = lazy(() => import("@/pages/AuthPage"));
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
@@ -30,12 +28,15 @@ const App: React.FC = () => {
   const hasToken = token || localStorage.getItem("authToken");
 
   if (initialLoading) {
-    return <Preloader />;
+    return (
+      <div className="flex h-screen items-center justify-center bg-slate-50">
+        <div className="w-8 h-8 border-4 border-slate-900 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
   }
 
   return (
     <Suspense fallback={null}>
-      <TopLoader />
       <Toaster position="top-right" richColors /> 
 
       <Routes>
