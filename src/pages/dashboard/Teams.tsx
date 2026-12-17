@@ -191,9 +191,9 @@ const Teams: React.FC = () => {
                       <div
                         key={member.id}
                         className="inline-block w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-medium text-sm ring-2 ring-white"
-                        title={member.email}
+                        title={member.email || "Member"}
                       >
-                        {member.email.charAt(0).toUpperCase()}
+                        {(member.email || "U").charAt(0).toUpperCase()}
                       </div>
                     ))}
                     {t.members && t.members.length > 4 && (
@@ -352,7 +352,7 @@ const Teams: React.FC = () => {
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-medium">
-                        {member.email.charAt(0).toUpperCase()}
+                        {(member.email || "U").charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <p className="font-medium text-gray-900">{member.email}</p>
