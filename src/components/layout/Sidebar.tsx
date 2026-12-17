@@ -1,16 +1,7 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, FileText, ClipboardList, Users, Settings, MapPin, Layers, Archive, Grid, Truck, Hammer, FilePlus, File, X, ChevronDown, LogOut, CheckSquare, Building2 } from "lucide-react";
+import { Home, FileText, ClipboardList, Users, Settings, MapPin, Layers, Archive, Grid, Truck, Hammer, FilePlus, File, X, LogOut, CheckSquare, Building2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const NavItem: React.FC<{ to: string; icon: React.ReactNode; label: string; exact?: boolean }> = ({ to, icon, label, exact = false }) => {
   const location = useLocation();
@@ -34,43 +25,19 @@ const NavItem: React.FC<{ to: string; icon: React.ReactNode; label: string; exac
 };
 
 const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mobileOpen = false, onClose }) => {
-  const { user, isViewer, logout } = useAuth();
+  const { isViewer, logout } = useAuth();
   
   return (
     <>
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col fixed top-0 left-0 w-[260px] h-screen bg-[#0f172a] border-r border-slate-800 z-30 text-slate-200">
         <div className="p-5 border-b border-slate-800">
-          <div className="flex items-center gap-3 mb-6">
+          <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-sm">
               <Building2 className="w-4 h-4 text-white" />
             </div>
             <div className="text-lg font-bold text-white tracking-tight">Estima</div>
           </div>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger className="w-full outline-none">
-              <div className="flex items-center justify-between p-2 rounded-lg border border-slate-800 bg-slate-900/60 hover:bg-slate-900 transition-colors">
-                <div className="flex items-center gap-3">
-                  <Avatar className="w-9 h-9 rounded-md border border-slate-800">
-                    <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=2563eb&color=fff`} />
-                    <AvatarFallback className="rounded-md bg-slate-800 text-slate-200">{user?.firstName?.[0]}</AvatarFallback>
-                  </Avatar>
-                  <div className="text-left flex flex-col">
-                    <span className="text-sm font-semibold text-white truncate w-28">{user?.firstName} {user?.lastName}</span>
-                    <span className="text-[10px] text-blue-400 font-medium tracking-wide">{user?.role || "System Admin"}</span>
-                  </div>
-                </div>
-                <ChevronDown className="w-4 h-4 text-slate-400" />
-              </div>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="start">
-              <DropdownMenuLabel>My Account</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem><Settings className="mr-2 h-4 w-4" /> Settings</DropdownMenuItem>
-              <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600"><LogOut className="mr-2 h-4 w-4" /> Logout</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
 
         <nav className="flex-1 overflow-y-auto p-4 space-y-1 scrollbar-hide">
@@ -118,19 +85,6 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
                 <div className="text-lg font-bold text-white tracking-tight">Estima</div>
               </div>
               <button onClick={onClose} className="p-1 rounded-md text-slate-400 hover:bg-slate-800"><X className="w-5 h-5" /></button>
-            </div>
-            
-            <div className="p-4 border-b border-slate-800">
-              <div className="flex items-center gap-3 p-2 bg-slate-900 rounded-lg border border-slate-800">
-                <Avatar className="w-10 h-10 rounded-md border border-slate-800">
-                  <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=2563eb&color=fff`} />
-                  <AvatarFallback className="rounded-md bg-slate-800 text-slate-200">{user?.firstName?.[0]}</AvatarFallback>
-                </Avatar>
-                <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-white">{user?.firstName} {user?.lastName}</span>
-                  <span className="text-[10px] text-blue-400 font-medium tracking-wide">{user?.role || "System Admin"}</span>
-                </div>
-              </div>
             </div>
 
             <nav className="flex-1 overflow-y-auto p-4 space-y-1">
