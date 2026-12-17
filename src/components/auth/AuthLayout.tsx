@@ -8,17 +8,20 @@ interface AuthLayoutProps {
 const AuthLayout: React.FC<AuthLayoutProps> = ({ children }) => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4 font-sans text-slate-900">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-6">
-          <div className="w-10 h-10 bg-slate-900 text-white flex items-center justify-center rounded-xl font-bold text-sm mx-auto mb-2 shadow-sm">
-            <Building2 className="w-5 h-5 text-white" />
+      <div className="w-full max-w-[440px]">
+        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+          {/* Top Brand Header matching reference design */}
+          <div className="bg-[#18212f] px-6 py-5 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-[#c25e00] flex items-center justify-center shadow-sm">
+              <Building2 className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-xl font-bold text-white tracking-tight">Estima</span>
           </div>
-          <h1 className="text-xl font-semibold tracking-tight text-slate-900">Estima Platform</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Professional Construction Estimation & Takeoffs</p>
-        </div>
-        
-        <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-6 sm:p-8">
-          {children}
+
+          {/* Form Content */}
+          <div className="p-8">
+            {children}
+          </div>
         </div>
 
         <p className="text-center text-xs text-slate-400 mt-6">

@@ -23,11 +23,11 @@ const NavItem: React.FC<{ to: string; icon: React.ReactNode; label: string; exac
       to={to}
       className={`flex items-center gap-3 px-4 py-2.5 rounded-lg transition-colors ${
         active 
-          ? "bg-blue-600 text-white font-medium shadow-sm" 
-          : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          ? "bg-[#c25e00] text-white font-medium shadow-sm" 
+          : "text-slate-400 hover:bg-slate-800/80 hover:text-white"
       }`}
     >
-      <div className={`w-5 h-5 ${active ? "text-white" : "text-slate-500"}`}>{icon}</div>
+      <div className={`w-5 h-5 ${active ? "text-white" : "text-slate-400"}`}>{icon}</div>
       <span className="text-sm">{label}</span>
     </Link>
   );
@@ -39,29 +39,29 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex flex-col fixed top-0 left-0 w-[260px] h-screen bg-white border-r border-slate-200 z-30">
-        <div className="p-5 border-b border-slate-200">
+      <aside className="hidden md:flex flex-col fixed top-0 left-0 w-[260px] h-screen bg-[#18212f] border-r border-slate-800 z-30 text-slate-200">
+        <div className="p-5 border-b border-slate-800">
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-[#c25e00] flex items-center justify-center shadow-sm">
               <Building2 className="w-4 h-4 text-white" />
             </div>
-            <div className="text-lg font-bold text-slate-900 tracking-tight">Estima</div>
+            <div className="text-lg font-bold text-white tracking-tight">Estima</div>
           </div>
 
           <DropdownMenu>
             <DropdownMenuTrigger className="w-full outline-none">
-              <div className="flex items-center justify-between p-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 transition-colors">
+              <div className="flex items-center justify-between p-2 rounded-lg border border-slate-700 bg-[#212d3f] hover:bg-[#28364b] transition-colors">
                 <div className="flex items-center gap-3">
-                  <Avatar className="w-9 h-9 rounded-md border border-slate-200">
-                    <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=2563eb&color=fff`} />
-                    <AvatarFallback className="rounded-md bg-slate-100 text-slate-600">{user?.firstName?.[0]}</AvatarFallback>
+                  <Avatar className="w-9 h-9 rounded-md border border-slate-700">
+                    <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=c25e00&color=fff`} />
+                    <AvatarFallback className="rounded-md bg-slate-800 text-slate-200">{user?.firstName?.[0]}</AvatarFallback>
                   </Avatar>
                   <div className="text-left flex flex-col">
-                    <span className="text-sm font-semibold text-slate-900 truncate w-28">{user?.firstName} {user?.lastName}</span>
-                    <span className="text-[10px] text-blue-600 font-medium tracking-wide">{user?.role || "System Admin"}</span>
+                    <span className="text-sm font-semibold text-white truncate w-28">{user?.firstName} {user?.lastName}</span>
+                    <span className="text-[10px] text-amber-500 font-medium tracking-wide">{user?.role || "System Admin"}</span>
                   </div>
                 </div>
-                <ChevronDown className="w-4 h-4 text-slate-500" />
+                <ChevronDown className="w-4 h-4 text-slate-400" />
               </div>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-56" align="start">
@@ -80,7 +80,7 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
           <NavItem to="/dashboard/boq" icon={<FileText />} label="Bill of Quantity" />
           
           <div className="pt-4 pb-2">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Estimations</span>
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4">Estimations</span>
           </div>
           <NavItem to="/dashboard/dimension-sheets" icon={<Layers />} label="Dimension Sheets" />
           <NavItem to="/dashboard/equipment-costs" icon={<Truck />} label="Equipment Cost" />
@@ -89,7 +89,7 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
           <NavItem to="/dashboard/rate-analysis" icon={<Grid />} label="Rate Analysis" />
           
           <div className="pt-4 pb-2">
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Management</span>
+            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4">Management</span>
           </div>
           <NavItem to="/dashboard/reports" icon={<File />} label="Reports" />
           {!isViewer && <NavItem to="/dashboard/teams" icon={<Users />} label="Teams" />}
@@ -97,8 +97,8 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
           <NavItem to="/dashboard/approvals" icon={<CheckSquare />} label="Approvals" />
         </nav>
 
-        <div className="p-4 border-t border-slate-200">
-          <button onClick={logout} className="flex items-center gap-3 px-4 py-2 w-full rounded-lg text-slate-500 hover:bg-slate-100 hover:text-red-600 transition-colors">
+        <div className="p-4 border-t border-slate-800">
+          <button onClick={logout} className="flex items-center gap-3 px-4 py-2 w-full rounded-lg text-slate-400 hover:bg-slate-800 hover:text-red-400 transition-colors">
             <LogOut className="w-5 h-5" />
             <span className="text-sm font-medium">Logout</span>
           </button>
@@ -109,26 +109,26 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
       {mobileOpen && (
         <div className="md:hidden fixed inset-0 z-40">
           <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose} />
-          <aside className="absolute left-0 top-0 w-[260px] h-full bg-white flex flex-col shadow-2xl">
-            <div className="p-5 border-b border-slate-200 flex items-center justify-between">
+          <aside className="absolute left-0 top-0 w-[260px] h-full bg-[#18212f] flex flex-col shadow-2xl text-slate-200">
+            <div className="p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-slate-900 flex items-center justify-center shadow-sm">
+                <div className="w-8 h-8 rounded-lg bg-[#c25e00] flex items-center justify-center shadow-sm">
                   <Building2 className="w-4 h-4 text-white" />
                 </div>
-                <div className="text-lg font-bold text-slate-900 tracking-tight">Estima</div>
+                <div className="text-lg font-bold text-white tracking-tight">Estima</div>
               </div>
-              <button onClick={onClose} className="p-1 rounded-md text-slate-500 hover:bg-slate-100"><X className="w-5 h-5" /></button>
+              <button onClick={onClose} className="p-1 rounded-md text-slate-400 hover:bg-slate-800"><X className="w-5 h-5" /></button>
             </div>
             
-            <div className="p-4 border-b border-slate-200">
-              <div className="flex items-center gap-3 p-2 bg-slate-50 rounded-lg border border-slate-200">
-                <Avatar className="w-10 h-10 rounded-md border border-slate-200">
-                  <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=2563eb&color=fff`} />
-                  <AvatarFallback className="rounded-md bg-slate-100 text-slate-600">{user?.firstName?.[0]}</AvatarFallback>
+            <div className="p-4 border-b border-slate-800">
+              <div className="flex items-center gap-3 p-2 bg-[#212d3f] rounded-lg border border-slate-700">
+                <Avatar className="w-10 h-10 rounded-md border border-slate-700">
+                  <AvatarImage src={`https://ui-avatars.com/api/?name=${user?.firstName}+${user?.lastName}&background=c25e00&color=fff`} />
+                  <AvatarFallback className="rounded-md bg-slate-800 text-slate-200">{user?.firstName?.[0]}</AvatarFallback>
                 </Avatar>
                 <div className="flex flex-col">
-                  <span className="text-sm font-semibold text-slate-900">{user?.firstName} {user?.lastName}</span>
-                  <span className="text-[10px] text-blue-600 font-medium tracking-wide">{user?.role || "System Admin"}</span>
+                  <span className="text-sm font-semibold text-white">{user?.firstName} {user?.lastName}</span>
+                  <span className="text-[10px] text-amber-500 font-medium tracking-wide">{user?.role || "System Admin"}</span>
                 </div>
               </div>
             </div>
@@ -140,7 +140,7 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
               <NavItem to="/dashboard/boq" icon={<FileText />} label="Bill of Quantity" />
               
               <div className="pt-4 pb-2">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Estimations</span>
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4">Estimations</span>
               </div>
               <NavItem to="/dashboard/dimension-sheets" icon={<Layers />} label="Dimension Sheets" />
               <NavItem to="/dashboard/equipment-costs" icon={<Truck />} label="Equipment Cost" />
@@ -149,14 +149,14 @@ const Sidebar: React.FC<{ mobileOpen?: boolean; onClose?: () => void }> = ({ mob
               <NavItem to="/dashboard/rate-analysis" icon={<Grid />} label="Rate Analysis" />
               
               <div className="pt-4 pb-2">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-4">Management</span>
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-4">Management</span>
               </div>
               <NavItem to="/dashboard/reports" icon={<File />} label="Reports" />
               {!isViewer && <NavItem to="/dashboard/teams" icon={<Users />} label="Teams" />}
               <NavItem to="/dashboard/specification-register" icon={<FilePlus />} label="Specification" />
             </nav>
-            <div className="p-4 border-t border-slate-200">
-              <button onClick={logout} className="flex items-center gap-3 px-4 py-2 w-full rounded-lg text-slate-500 hover:bg-slate-100 hover:text-red-600 transition-colors">
+            <div className="p-4 border-t border-slate-800">
+              <button onClick={logout} className="flex items-center gap-3 px-4 py-2 w-full rounded-lg text-slate-400 hover:bg-slate-800 hover:text-red-400 transition-colors">
                 <LogOut className="w-5 h-5" />
                 <span className="text-sm font-medium">Logout</span>
               </button>

@@ -170,10 +170,10 @@ useEffect(() => {
                 </svg>
                 <Input
                   type="email"
-                  placeholder="egide@email.com"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="focus-visible:ring-1 focus-visible:ring-black h-11 pl-10"
+                  className="focus-visible:ring-1 focus-visible:ring-[#c25e00] h-11 pl-10"
                 />
               </div>
             </div>
@@ -192,10 +192,10 @@ useEffect(() => {
                 </svg>
                 <Input
                   type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="focus-visible:ring-1 focus-visible:ring-black h-11 pl-10 pr-10"
+                  className="focus-visible:ring-1 focus-visible:ring-[#c25e00] h-11 pl-10 pr-10"
                 />
                 <button
                   type="button"
@@ -230,7 +230,7 @@ useEffect(() => {
               <a
                 href="#"
                 onClick={(e) => e.preventDefault()}
-                className="text-sm text-slate-600 hover:text-slate-900 font-medium hover:underline transition-colors"
+                className="text-sm text-[#c25e00] font-medium hover:underline transition-colors"
               >
                 Forgot password?
               </a>
@@ -238,10 +238,10 @@ useEffect(() => {
 
             <Button
               type="submit"
-              className="w-full bg-gradient-to-br from-slate-900 to-black hover:from-black hover:to-slate-900 text-white shadow-lg hover:shadow-xl h-11 cursor-pointer font-semibold tracking-wide rounded-lg transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed active:scale-95"
+              className="w-full bg-[#c25e00] hover:bg-[#a04c00] text-white shadow-md hover:shadow-lg h-11 cursor-pointer font-semibold tracking-wide rounded-lg transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed"
               disabled={authLoading}
             >
-              {authLoading ? "Signing in..." : "Sign In"}
+              {authLoading ? "Signing in..." : "→ Log in"}
             </Button>
           </form>
         )}
@@ -310,12 +310,12 @@ useEffect(() => {
 
         
         <p className="text-sm text-center text-slate-600">
-          Don’t have an account?{" "}
+          New to Estima?{" "}
           <span
             onClick={switchToSignup}
-            className="text-black cursor-pointer font-medium hover:underline"
+            className="text-[#c25e00] cursor-pointer font-semibold hover:underline"
           >
-            Create account
+            Sign up
           </span>
         </p>
         

@@ -7,7 +7,7 @@ interface DashboardCardProps {
   value: string | number;
   icon: React.ReactNode;
   color: string;
-  iconColor: string;
+  iconColor?: string;
   change?: string;
   loading?: boolean;
 }
@@ -17,6 +17,7 @@ const bgMap: Record<string, string> = {
   green: "bg-emerald-50",
   amber: "bg-amber-50",
   purple: "bg-purple-50",
+  terracotta: "bg-white/20 text-white",
 };
 
 const textMap: Record<string, string> = {
@@ -24,6 +25,7 @@ const textMap: Record<string, string> = {
   green: "text-emerald-600",
   amber: "text-amber-600",
   purple: "text-purple-600",
+  terracotta: "text-white",
 };
 
 const DashboardCard: React.FC<DashboardCardProps> = ({
@@ -31,7 +33,6 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
   value,
   icon,
   color,
-  iconColor, // Not used strictly now since we use textMap[color]
   change,
   loading = false,
 }) => {
@@ -44,6 +45,30 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
         </div>
         <Skeleton className="w-1/2 h-8 rounded mb-2" />
         <Skeleton className="w-3/4 h-4 rounded" />
+      </div>
+    );
+  }
+
+  const isSolid = color === "terracotta";
+
+  if (isSolid) {
+    return (
+      <div className="bg-[#c25e00] text-white rounded-2xl shadow-sm p-5 transition-all hover:shadow-md flex flex-col justify-between">
+        <div className="flex items-start justify-between mb-4">
+          <div className="w-12 h-12 rounded-full flex items-center justify-center bg-white/20 text-white">
+            {icon}
+          </div>
+          {change && (
+            <div className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full bg-white/20 text-white">
+              <TrendingUp className="w-3 h-3" />
+              {change}
+            </div>
+          )}
+        </div>
+        <div>
+          <p className="text-3xl font-bold mb-1 tracking-tight">{value}</p>
+          <h3 className="text-white/80 text-sm font-medium">{title}</h3>
+        </div>
       </div>
     );
   }
@@ -63,7 +88,7 @@ const DashboardCard: React.FC<DashboardCardProps> = ({
             {isPositive || change?.startsWith("-") ? (
               <TrendingUp className={`w-3 h-3 ${!isPositive ? "rotate-180" : ""}`} />
             ) : null}
-            {change} <span className="text-slate-500 font-normal hidden xl:inline">from last month</span>
+            {change}
           </div>
         )}
       </div>

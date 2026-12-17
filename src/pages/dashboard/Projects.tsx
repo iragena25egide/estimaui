@@ -96,7 +96,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({ value, onChange, la
             handleDateChange(val, month, year);
           }}
         >
-          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-blue-500/20 transition-all">
+          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-[#c25e00]/20 transition-all">
             <SelectValue placeholder="Day" />
           </SelectTrigger>
           <SelectContent>
@@ -115,7 +115,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({ value, onChange, la
             handleDateChange(day, val, year);
           }}
         >
-          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-blue-500/20 transition-all">
+          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-[#c25e00]/20 transition-all">
             <SelectValue placeholder="Month" />
           </SelectTrigger>
           <SelectContent>
@@ -134,7 +134,7 @@ const CustomDatePicker: React.FC<CustomDatePickerProps> = ({ value, onChange, la
             handleDateChange(day, month, val);
           }}
         >
-          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-blue-500/20 transition-all">
+          <SelectTrigger className="bg-white border-gray-200 rounded-xl h-11 text-gray-700 shadow-sm hover:border-gray-300 focus:ring-2 focus:ring-[#c25e00]/20 transition-all">
             <SelectValue placeholder="Year" />
           </SelectTrigger>
           <SelectContent>
@@ -255,13 +255,13 @@ const Projects: React.FC = () => {
   const getStatusStyle = (status: string) => {
     switch (status) {
       case "Completed":
-        return "bg-green-100 text-green-700";
+        return "bg-emerald-50 text-emerald-700";
       case "In Progress":
-        return "bg-blue-100 text-blue-700";
+        return "bg-blue-50 text-blue-700";
       case "Planning":
-        return "bg-yellow-100 text-yellow-700";
+        return "bg-amber-50 text-amber-700";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-slate-100 text-slate-700";
     }
   };
 
@@ -272,35 +272,35 @@ const Projects: React.FC = () => {
       
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Projects</h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <h1 className="text-2xl font-bold text-slate-900">Projects</h1>
+          <p className="text-sm text-slate-500 mt-1">
             Manage your estimation projects
           </p>
         </div>
         {!isViewer && (
           <Button
             onClick={() => setOpen(true)}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 shadow-sm"
+            className="bg-[#c25e00] hover:bg-[#a04c00] text-white px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            New Project
+            New project
           </Button>
         )}
       </div>
 
       
       <div className="relative max-w-md">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
         <Input
           placeholder="Search projects..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-10 py-2.5 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="w-full pl-10 pr-10 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#c25e00]/20 focus:border-[#c25e00]"
         />
         {search && (
           <button
             onClick={clearSearch}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
           >
             <X className="w-4 h-4" />
           </button>
@@ -308,17 +308,17 @@ const Projects: React.FC = () => {
       </div>
 
       
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-gray-50 border-b border-gray-200">
+            <TableHeader className="bg-slate-50 border-b border-slate-200">
               <TableRow>
-                <TableHead className="font-semibold text-gray-600">Project</TableHead>
-                <TableHead className="font-semibold text-gray-600">Client</TableHead>
-                <TableHead className="font-semibold text-gray-600">Location</TableHead>
-                <TableHead className="font-semibold text-gray-600">Type</TableHead>
-                <TableHead className="font-semibold text-gray-600">Status</TableHead>
-                <TableHead className="font-semibold text-gray-600">Actions</TableHead>
+                <TableHead className="font-semibold text-slate-600">Project</TableHead>
+                <TableHead className="font-semibold text-slate-600">Client</TableHead>
+                <TableHead className="font-semibold text-slate-600">Location</TableHead>
+                <TableHead className="font-semibold text-slate-600">Type</TableHead>
+                <TableHead className="font-semibold text-slate-600">Status</TableHead>
+                <TableHead className="font-semibold text-slate-600">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -326,17 +326,17 @@ const Projects: React.FC = () => {
                 // Skeleton rows
                 Array.from({ length: 4 }).map((_, i) => (
                   <TableRow key={i} className="animate-pulse">
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-24"></div></TableCell>
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-20"></div></TableCell>
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-20"></div></TableCell>
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-16"></div></TableCell>
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-16"></div></TableCell>
-                    <TableCell><div className="h-4 bg-gray-200 rounded w-20"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-24"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-20"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-20"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-16"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-16"></div></TableCell>
+                    <TableCell><div className="h-4 bg-slate-200 rounded w-20"></div></TableCell>
                   </TableRow>
                 ))
               ) : filteredProjects.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="text-center py-12 text-gray-500">
+                  <TableCell colSpan={6} className="text-center py-12 text-slate-500">
                     {search
                       ? "No projects match your search."
                       : "No projects found. Click 'New Project' to create one."}
@@ -346,12 +346,12 @@ const Projects: React.FC = () => {
                 filteredProjects.map((p) => (
                   <TableRow
                     key={p.id}
-                    className="hover:bg-gray-50 transition-colors"
+                    className="hover:bg-slate-50 transition-colors"
                   >
-                    <TableCell className="font-medium text-gray-900">{p.name}</TableCell>
-                    <TableCell className="text-gray-700">{p.client}</TableCell>
-                    <TableCell className="text-gray-700">{p.location}</TableCell>
-                    <TableCell className="text-gray-700">{p.projectType}</TableCell>
+                    <TableCell className="font-medium text-slate-900">{p.name}</TableCell>
+                    <TableCell className="text-slate-700">{p.client}</TableCell>
+                    <TableCell className="text-slate-700">{p.location}</TableCell>
+                    <TableCell className="text-slate-700">{p.projectType}</TableCell>
                     <TableCell>
                       <span
                         className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStatusStyle(
@@ -401,9 +401,9 @@ const Projects: React.FC = () => {
       
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-2xl p-0 gap-0 rounded-2xl overflow-hidden">
-          <DialogHeader className="p-6 border-b border-gray-200">
-            <DialogTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
-              <FolderOpen className="w-5 h-5 text-blue-600" />
+          <DialogHeader className="p-6 border-b border-slate-200">
+            <DialogTitle className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <FolderOpen className="w-5 h-5 text-[#c25e00]" />
               {editingId ? "Edit Project" : "Create New Project"}
             </DialogTitle>
           </DialogHeader>
@@ -411,62 +411,62 @@ const Projects: React.FC = () => {
           <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Project Name
                 </label>
                 <Input
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="e.g., Commercial Tower"
-                  className="border-gray-200 rounded-lg focus:ring-2 focus:ring-blue-500/20"
+                  className="border-slate-200 rounded-lg focus:ring-2 focus:ring-[#c25e00]/20"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Client
                 </label>
                 <Input
                   value={form.client}
                   onChange={(e) => setForm({ ...form, client: e.target.value })}
                   placeholder="e.g., ABC Corp"
-                  className="border-gray-200 rounded-lg"
+                  className="border-slate-200 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Location
                 </label>
                 <Input
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   placeholder="e.g., New York, NY"
-                  className="border-gray-200 rounded-lg"
+                  className="border-slate-200 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Project Type
                 </label>
                 <Input
                   value={form.projectType}
                   onChange={(e) => setForm({ ...form, projectType: e.target.value })}
                   placeholder="e.g., Residential"
-                  className="border-gray-200 rounded-lg"
+                  className="border-slate-200 rounded-lg"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Contract Type
                 </label>
                 <Select
                   value={form.contractType}
                   onValueChange={(value) => setForm({ ...form, contractType: value })}
                 >
-                  <SelectTrigger className="border-gray-200 rounded-lg">
+                  <SelectTrigger className="border-slate-200 rounded-lg">
                     <SelectValue placeholder="Select Contract Type" />
                   </SelectTrigger>
                   <SelectContent>
@@ -478,14 +478,14 @@ const Projects: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Estimator Name
                 </label>
                 <Input
                   value={form.estimatorName}
                   onChange={(e) => setForm({ ...form, estimatorName: e.target.value })}
                   placeholder="e.g., John Doe"
-                  className="border-gray-200 rounded-lg"
+                  className="border-slate-200 rounded-lg"
                 />
               </div>
 
@@ -502,14 +502,14 @@ const Projects: React.FC = () => {
               />
 
               <div>
-                <label className="block text-xs font-medium text-gray-500 mb-1 uppercase tracking-wider">
+                <label className="block text-xs font-medium text-slate-500 mb-1 uppercase tracking-wider">
                   Status
                 </label>
                 <Select
                   value={form.status}
                   onValueChange={(value) => setForm({ ...form, status: value })}
                 >
-                  <SelectTrigger className="border-gray-200 rounded-lg">
+                  <SelectTrigger className="border-slate-200 rounded-lg">
                     <SelectValue placeholder="Select status" />
                   </SelectTrigger>
                   <SelectContent>
@@ -522,19 +522,19 @@ const Projects: React.FC = () => {
             </div>
           </div>
 
-          <DialogFooter className="p-6 border-t border-gray-200 bg-gray-50">
+          <DialogFooter className="p-6 border-t border-slate-200 bg-slate-50">
             <div className="flex justify-end gap-3 w-full">
               <Button
                 type="button"
                 variant="outline"
                 onClick={resetForm}
-                className="border-gray-200 rounded-lg text-gray-600 hover:bg-white"
+                className="border-slate-200 rounded-lg text-slate-600 hover:bg-white"
               >
                 Cancel
               </Button>
               <Button
                 onClick={handleSubmit}
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm"
+                className="bg-[#c25e00] hover:bg-[#a04c00] text-white rounded-lg shadow-sm"
               >
                 {editingId ? "Update" : "Create"} Project
               </Button>
@@ -545,9 +545,9 @@ const Projects: React.FC = () => {
 
       <Dialog open={viewOpen} onOpenChange={setViewOpen}>
         <DialogContent className="sm:max-w-xl p-0 gap-0 rounded-2xl overflow-hidden">
-          <DialogHeader className="p-6 border-b border-gray-200">
-            <DialogTitle className="text-xl font-bold text-gray-900 flex items-center gap-2">
-              <Eye className="w-5 h-5 text-blue-600" />
+          <DialogHeader className="p-6 border-b border-slate-200">
+            <DialogTitle className="text-xl font-bold text-slate-900 flex items-center gap-2">
+              <Eye className="w-5 h-5 text-[#c25e00]" />
               Project Details
             </DialogTitle>
           </DialogHeader>
@@ -555,39 +555,39 @@ const Projects: React.FC = () => {
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Project Name</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.name}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Project Name</p>
+                  <p className="font-semibold text-slate-900">{selectedProject.name}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Client</p>
-                  <p className="font-semibold text-gray-900">{selectedProject.client}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Client</p>
+                  <p className="font-semibold text-slate-900">{selectedProject.client}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Location</p>
-                  <p className="text-gray-900">{selectedProject.location || "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Location</p>
+                  <p className="text-slate-900">{selectedProject.location || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Project Type</p>
-                  <p className="text-gray-900">{selectedProject.projectType || "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Project Type</p>
+                  <p className="text-slate-900">{selectedProject.projectType || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Contract Type</p>
-                  <p className="text-gray-900">{selectedProject.contractType || "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Contract Type</p>
+                  <p className="text-slate-900">{selectedProject.contractType || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Estimator</p>
-                  <p className="text-gray-900">{selectedProject.estimatorName || "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Estimator</p>
+                  <p className="text-slate-900">{selectedProject.estimatorName || "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Start Date</p>
-                  <p className="text-gray-900">{selectedProject.startDate ? new Date(selectedProject.startDate).toLocaleDateString() : "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Start Date</p>
+                  <p className="text-slate-900">{selectedProject.startDate ? new Date(selectedProject.startDate).toLocaleDateString() : "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Completion Date</p>
-                  <p className="text-gray-900">{selectedProject.completionDate ? new Date(selectedProject.completionDate).toLocaleDateString() : "N/A"}</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Completion Date</p>
+                  <p className="text-slate-900">{selectedProject.completionDate ? new Date(selectedProject.completionDate).toLocaleDateString() : "N/A"}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase">Status</p>
+                  <p className="text-xs font-medium text-slate-500 uppercase">Status</p>
                   <span className={`px-2 py-1 mt-1 inline-block rounded-full text-xs font-medium ${getStatusStyle(selectedProject.status)}`}>
                     {selectedProject.status || "Planning"}
                   </span>
@@ -595,8 +595,8 @@ const Projects: React.FC = () => {
               </div>
             </div>
           )}
-          <DialogFooter className="p-6 border-t border-gray-200 bg-gray-50">
-            <Button onClick={() => setViewOpen(false)} className="w-full bg-blue-600 hover:bg-blue-700 text-white rounded-lg">Close</Button>
+          <DialogFooter className="p-6 border-t border-slate-200 bg-slate-50">
+            <Button onClick={() => setViewOpen(false)} className="w-full bg-[#c25e00] hover:bg-[#a04c00] text-white rounded-lg">Close</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
