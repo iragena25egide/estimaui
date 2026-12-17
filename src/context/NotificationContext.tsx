@@ -41,7 +41,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
       fetchNotifications();
 
       // 2. Initialize Socket.io connection for real-time alerts
-      const newSocket = io(import.meta.env.VITE_SOCKET_URL || "http://194.164.72.181:5200", {
+      const newSocket = io("https://194-164-72-181.nip.io", {
         query: { role: user.role },
       });
 

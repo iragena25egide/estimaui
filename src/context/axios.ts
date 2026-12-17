@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-	baseURL: import.meta.env.VITE_API_URL || "http://194.164.72.181:5200/api/estimaApp", 
+	baseURL: "https://194-164-72-181.nip.io/api/estimaApp", 
 });
 
 API.interceptors.request.use((config) => {

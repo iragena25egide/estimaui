@@ -46,7 +46,7 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://194.164.72.181:5200/api/estimaApp"
+const API_BASE = "https://194-164-72-181.nip.io/api/estimaApp"
 
 const setTokenCookie = (token: string) => {
   document.cookie = `authToken=${token}; path=/; max-age=${3600 * 24 * 7}; SameSite=Lax; Secure`;
