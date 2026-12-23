@@ -25,8 +25,6 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const API_BASE = "https://194-164-72-181.sslip.io/api/estimaApp";
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(localStorage.getItem("authToken"));
@@ -60,12 +58,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password: string) => {
     const res = await API.post("/auth/login", { email, password });
-    if (res.data?.accessToken) {
-      localStorage.setItem("authToken", res.data.accessToken);
-      setToken(res.data.accessToken);
-      if (res.data.user) {
+    const authToken = res.data?.token || res.data?.accessToken;
+    
+    if (authToken) {
+      localStorage.setItem("authToken", authToken);
+      setToken(authToken);
+      
+      if (res.data?.user) {
         setUser(res.data.user);
         localStorage.setItem("user", JSON.stringify(res.data.user));
+      } else {
+        try {
+          const userRes = await API.get("/auth/me", {
+            headers: { Authorization: `Bearer ${authToken}` }
+          });
+          setUser(userRes.data);
+          localStorage.setItem("user", JSON.stringify(userRes.data));
+        } catch (e) {
+          console.error("Failed to fetch user profile after login:", e);
+        }
       }
     }
     return res.data;
@@ -73,12 +84,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const verifyOtp = async (email: string, code: string) => {
     const res = await API.post("/auth/verify-otp", { email, code });
-    if (res.data?.accessToken) {
-      localStorage.setItem("authToken", res.data.accessToken);
-      setToken(res.data.accessToken);
-      if (res.data.user) {
+    const authToken = res.data?.token || res.data?.accessToken;
+    
+    if (authToken) {
+      localStorage.setItem("authToken", authToken);
+      setToken(authToken);
+      
+      if (res.data?.user) {
         setUser(res.data.user);
         localStorage.setItem("user", JSON.stringify(res.data.user));
+      } else {
+        try {
+          const userRes = await API.get("/auth/me", {
+            headers: { Authorization: `Bearer ${authToken}` }
+          });
+          setUser(userRes.data);
+          localStorage.setItem("user", JSON.stringify(userRes.data));
+        } catch (e) {
+          console.error("Failed to fetch user profile after OTP:", e);
+        }
       }
     }
     return res.data;
