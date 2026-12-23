@@ -45,7 +45,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } catch (err) {
         console.error("Session verification failed:", err);
         localStorage.removeItem("authToken");
-        localStorage.removeItem("user");
         setToken(null);
         setUser(null);
       } finally {
@@ -64,19 +63,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem("authToken", authToken);
       setToken(authToken);
       
-      if (res.data?.user) {
-        setUser(res.data.user);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-      } else {
-        try {
-          const userRes = await API.get("/auth/me", {
-            headers: { Authorization: `Bearer ${authToken}` }
-          });
-          setUser(userRes.data);
-          localStorage.setItem("user", JSON.stringify(userRes.data));
-        } catch (e) {
-          console.error("Failed to fetch user profile after login:", e);
-        }
+      try {
+        const userRes = await API.get("/auth/me", {
+          headers: { Authorization: `Bearer ${authToken}` }
+        });
+        setUser(userRes.data);
+      } catch (e) {
+        console.error("Failed to fetch user profile after login:", e);
       }
     }
     return res.data;
@@ -90,19 +83,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem("authToken", authToken);
       setToken(authToken);
       
-      if (res.data?.user) {
-        setUser(res.data.user);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-      } else {
-        try {
-          const userRes = await API.get("/auth/me", {
-            headers: { Authorization: `Bearer ${authToken}` }
-          });
-          setUser(userRes.data);
-          localStorage.setItem("user", JSON.stringify(userRes.data));
-        } catch (e) {
-          console.error("Failed to fetch user profile after OTP:", e);
-        }
+      try {
+        const userRes = await API.get("/auth/me", {
+          headers: { Authorization: `Bearer ${authToken}` }
+        });
+        setUser(userRes.data);
+      } catch (e) {
+        console.error("Failed to fetch user profile after OTP:", e);
       }
     }
     return res.data;
@@ -124,7 +111,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = () => {
     localStorage.removeItem("authToken");
-    localStorage.removeItem("user");
     setToken(null);
     setUser(null);
     window.location.href = "/auth";
